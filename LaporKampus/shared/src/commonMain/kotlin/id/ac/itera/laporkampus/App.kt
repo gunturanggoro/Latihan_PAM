@@ -1,17 +1,7 @@
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.layout.Column
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.Composable
+import id.ac.itera.laporkampus.ui.AppDemoLayout
 
 @Composable
-fun App() = MaterialTheme {
-    var tampil by remember { mutableStateOf(false) }
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text("Guntur Anggoro Rahardianto")
-        Button(onClick = { tampil = !tampil }) {
-            Text("Cek platform")
-        }
-        AnimatedVisibility(tampil) { Text(sapaan()) }
-    }
+fun App() {
+    AppDemoLayout()
 }
