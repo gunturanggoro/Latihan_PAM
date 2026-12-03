@@ -1,0 +1,1 @@
+actual fun namaPlatform(): String = "Desktop JVM"
