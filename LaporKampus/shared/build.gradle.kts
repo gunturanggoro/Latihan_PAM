@@ -17,7 +17,11 @@ kotlin {
             isStatic = true
         }
     }
-    jvm()
+    jvm {
+        mainRun {
+            mainClass.set("id.ac.itera.laporkampus.FlowRunnerKt")
+        }
+    }
     android {
        namespace = "id.ac.itera.laporkampus.shared"
        compileSdk = libs.versions.android.compileSdk.get().toInt()
@@ -51,6 +55,7 @@ kotlin {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.androidx.lifecycle.runtimeCompose)
+            implementation(libs.kotlinx.coroutines.core)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
