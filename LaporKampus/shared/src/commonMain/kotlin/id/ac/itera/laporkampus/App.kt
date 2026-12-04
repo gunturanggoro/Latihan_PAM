@@ -7,11 +7,13 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import id.ac.itera.laporkampus.nav.RuteAsisten
 import id.ac.itera.laporkampus.nav.RuteBeranda
 import id.ac.itera.laporkampus.nav.RuteDetail
 import id.ac.itera.laporkampus.nav.RuteForm
 import id.ac.itera.laporkampus.ui.DetailViewModel
 import id.ac.itera.laporkampus.ui.FormLaporanScreen
+import id.ac.itera.laporkampus.ui.LayarAsisten
 import id.ac.itera.laporkampus.ui.LayarDaftar
 import id.ac.itera.laporkampus.ui.LayarDetail
 
@@ -22,7 +24,8 @@ fun App() = MaterialTheme {
         composable<RuteBeranda> {
             LayarDaftar(
                 bukaDetail = { id -> nav.navigate(RuteDetail(id)) },
-                bukaForm = { nav.navigate(RuteForm) }
+                bukaForm = { nav.navigate(RuteForm) },
+                bukaAsisten = { nav.navigate(RuteAsisten) }
             )
         }
         composable<RuteDetail> { entry ->
@@ -33,6 +36,9 @@ fun App() = MaterialTheme {
         }
         composable<RuteForm> {
             FormLaporanScreen(selesai = { nav.popBackStack() })
+        }
+        composable<RuteAsisten> {
+            LayarAsisten()
         }
     }
 }

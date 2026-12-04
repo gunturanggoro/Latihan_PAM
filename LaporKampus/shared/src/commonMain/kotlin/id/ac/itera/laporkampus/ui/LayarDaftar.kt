@@ -29,6 +29,7 @@ import id.ac.itera.laporkampus.db.sumberOffline
 fun LayarDaftar(
     bukaDetail: (Int) -> Unit,
     bukaForm: () -> Unit,
+    bukaAsisten: () -> Unit = {},
     vm: DaftarViewModel = viewModel { DaftarViewModel(sumberOffline()) }
 ) {
     val laporan by vm.laporan.collectAsState()
@@ -44,7 +45,13 @@ fun LayarDaftar(
         }
     ) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
-            Text("LaporKampus", fontSize = 28.sp, modifier = Modifier.padding(16.dp))
+            Row(
+                Modifier.fillMaxWidth().padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("LaporKampus", fontSize = 28.sp, modifier = Modifier.weight(1f))
+                TextButton(onClick = bukaAsisten) { Text("Asisten") }
+            }
             pesan?.let { teks ->
                 Row(
                     Modifier.fillMaxWidth().background(Color(0xFFF6EDCF)).padding(12.dp),

@@ -2,6 +2,7 @@ package id.ac.itera.laporkampus.data
 
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
+import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.request.get
 import io.ktor.client.request.post
@@ -16,6 +17,9 @@ fun buatClient(): HttpClient = HttpClient {
     expectSuccess = true
     install(ContentNegotiation) {
         json(Json { ignoreUnknownKeys = true })
+    }
+    install(HttpTimeout) {
+        requestTimeoutMillis = 15_000
     }
 }
 
