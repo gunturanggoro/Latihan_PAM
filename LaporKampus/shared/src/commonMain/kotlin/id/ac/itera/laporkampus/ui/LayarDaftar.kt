@@ -22,15 +22,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
-import id.ac.itera.laporkampus.db.sumberOffline
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun LayarDaftar(
     bukaDetail: (Int) -> Unit,
     bukaForm: () -> Unit,
     bukaAsisten: () -> Unit = {},
-    vm: DaftarViewModel = viewModel { DaftarViewModel(sumberOffline()) }
+    vm: DaftarViewModel = koinViewModel()
 ) {
     val laporan by vm.laporan.collectAsState()
     val pesan by vm.pesan.collectAsState()

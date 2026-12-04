@@ -18,11 +18,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun LayarAsisten(
-    vm: AsistenViewModel = viewModel { AsistenViewModel() }
+    vm: AsistenViewModel = koinViewModel()
 ) {
     val state by vm.ui.collectAsState()
     var deskripsi by rememberSaveable { mutableStateOf("") }

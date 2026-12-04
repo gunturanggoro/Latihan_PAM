@@ -2,11 +2,11 @@ package id.ac.itera.laporkampus.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import id.ac.itera.laporkampus.data.PenyimpanDraf
 import id.ac.itera.laporkampus.data.PenyimpananLaporan
 import id.ac.itera.laporkampus.data.Sumber
 import id.ac.itera.laporkampus.data.SumberLaporanPalsu
 import id.ac.itera.laporkampus.data.pesanUntuk
-import id.ac.itera.laporkampus.db.DrafQueries
 import id.ac.itera.laporkampus.model.Laporan
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -18,20 +18,20 @@ import kotlinx.coroutines.launch
 @OptIn(FlowPreview::class)
 class FormLaporanViewModel(
     private val sumber: Sumber<Laporan> = SumberLaporanPalsu(),
-    private val q: DrafQueries
+    private val draf: PenyimpanDraf
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(FormLaporanUiState())
     val uiState = _uiState.asStateFlow()
 
     init {
         // Draf lama dipulihkan saat ViewModel dibuat.
-        q.ambilDraf().executeAsOneOrNull()?.let { d ->
-            _uiState.update { it.copy(judul = d.judul, lokasi = d.lokasi) }
+        draf.ambil()?.let { (judul, lokasi) ->
+            _uiState.update { it.copy(judul = judul, lokasi = lokasi) }
         }
         // Setiap perubahan disimpan otomatis setelah pengguna berhenti mengetik 500 ms.
         viewModelScope.launch {
             _uiState.debounce(500).collect {
-                q.simpanDraf(it.judul, it.lokasi)
+                draf.simpan(it.judul, it.lokasi)
             }
         }
     }
@@ -52,7 +52,7 @@ class FormLaporanViewModel(
                     Laporan(id = 0, judul = state.judul, lokasi = state.lokasi, fotoUrl = null)
                 )
                 PenyimpananLaporan.tambah(tersimpan.judul, tersimpan.lokasi)
-                q.hapusDraf()
+                draf.hapus()
                 _uiState.value = FormLaporanUiState(pesan = "Laporan terkirim")
             } catch (e: Exception) {
                 _uiState.update { it.copy(sedangMengirim = false, pesan = pesanUntuk(e)) }

@@ -12,13 +12,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
-import id.ac.itera.laporkampus.db.BasisData
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun FormLaporanScreen(
     selesai: () -> Unit = {},
-    vm: FormLaporanViewModel = viewModel { FormLaporanViewModel(q = BasisData.ambil().drafQueries) }
+    vm: FormLaporanViewModel = koinViewModel()
 ) {
     val state by vm.uiState.collectAsState()
 
