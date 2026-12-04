@@ -2,37 +2,37 @@ package id.ac.itera.laporkampus.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import id.ac.itera.laporkampus.data.Sumber
-import id.ac.itera.laporkampus.data.SumberLaporanJaringan
-import id.ac.itera.laporkampus.data.pesanUntuk
+import id.ac.itera.laporkampus.data.SumberLaporanOffline
 import id.ac.itera.laporkampus.model.Laporan
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-// Tiga keadaan + keadaan keempat Kosong (untuk tantangan soal 4).
-sealed class DaftarUiState {
-    data object Memuat : DaftarUiState()
-    data class Sukses(val daftar: List<Laporan>) : DaftarUiState()
-    data object Kosong : DaftarUiState()
-    data class Galat(val pesan: String) : DaftarUiState()
-}
-
+// Offline-first: daftar selalu dari database. Keadaan Gagal turun pangkat menjadi pesan kecil.
 class DaftarViewModel(
-    private val sumber: Sumber<Laporan> = SumberLaporanJaringan()
+    private val sumber: SumberLaporanOffline
 ) : ViewModel() {
-    private val _uiState = MutableStateFlow<DaftarUiState>(DaftarUiState.Memuat)
-    val uiState: StateFlow<DaftarUiState> = _uiState.asStateFlow()
+    val laporan: StateFlow<List<Laporan>> = sumber.pantauSemua()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
-    fun muat() {
+    private val _pesan = MutableStateFlow<String?>(null)
+    val pesan: StateFlow<String?> = _pesan.asStateFlow()
+
+    init { segarkan() }
+
+    fun segarkan() {
         viewModelScope.launch {
-            _uiState.value = DaftarUiState.Memuat
-            try {
-                val data = sumber.semua()
-                _uiState.value = if (data.isEmpty()) DaftarUiState.Kosong else DaftarUiState.Sukses(data)
+            _pesan.value = try {
+                sumber.segarkan()
+                null
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
-                _uiState.value = DaftarUiState.Galat(pesanUntuk(e))
+                "Offline. Menampilkan data terakhir."
             }
         }
     }

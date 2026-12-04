@@ -13,11 +13,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import id.ac.itera.laporkampus.db.BasisData
 
 @Composable
 fun FormLaporanScreen(
     selesai: () -> Unit = {},
-    vm: FormLaporanViewModel = viewModel { FormLaporanViewModel() }
+    vm: FormLaporanViewModel = viewModel { FormLaporanViewModel(q = BasisData.ambil().drafQueries) }
 ) {
     val state by vm.uiState.collectAsState()
 

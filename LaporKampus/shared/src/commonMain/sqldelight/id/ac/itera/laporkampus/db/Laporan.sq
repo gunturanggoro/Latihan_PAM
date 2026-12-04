@@ -1,0 +1,20 @@
+CREATE TABLE LaporanLokal (
+    id INTEGER NOT NULL PRIMARY KEY,
+    judul TEXT NOT NULL,
+    lokasi TEXT NOT NULL,
+    fotoUrl TEXT,
+    status TEXT NOT NULL
+);
+
+semua:
+SELECT * FROM LaporanLokal ORDER BY id DESC;
+
+byId:
+SELECT * FROM LaporanLokal WHERE id = ?;
+
+simpan:
+INSERT OR REPLACE INTO LaporanLokal(id, judul, lokasi, fotoUrl, status)
+VALUES (?, ?, ?, ?, ?);
+
+hapusSemua:
+DELETE FROM LaporanLokal;
